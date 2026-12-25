@@ -1,0 +1,27 @@
+// bench_sieve.j8 — 埃拉托斯特尼筛（局部数组 + 循环 + 内存访问）
+// 统计 N 以下的素数个数，结果应恒为 148933（N = 2000000）
+// 注：堆数组 `new T[n]` 走 libffi malloc 会段错误（已知问题），故用栈上局部数组。
+u32 countPrimes(u32 n) {
+    u8 flags[2000001];
+    for (u32 i = 0; i <= n; i = i + 1) {
+        flags[i] = 1;
+    }
+    flags[0] = 0;
+    flags[1] = 0;
+    u32 cnt = 0;
+    for (u32 i = 2; i <= n; i = i + 1) {
+        if (flags[i] == 1) {
+            cnt = cnt + 1;
+            u32 j = i + i;
+            while (j <= n) {
+                flags[j] = 0;
+                j = j + i;
+            }
+        }
+    }
+    return cnt;
+}
+
+void main() {
+    print(countPrimes(2000000));
+}

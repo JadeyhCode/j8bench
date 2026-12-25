@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.bc
+*.jasm
+*.class
+/fib_c
+/loop_c
+/sieve_c
+/threadsum_c

@@ -1,0 +1,14 @@
+// bench_threads.j8 — SPMD 多线程吞吐扩展测试
+// 每线程独立计算 sum(1..10M)，无共享状态（避免原子竞争干扰扩展性测量）。
+// 用 --threads N 运行；1 线程耗时 T1 时，N 线程理想耗时 = T1/N。
+extern u32 tid();
+
+void main() {
+    u64 s = 0;
+    for (u64 i = 1; i <= 10000000; i = i + 1) {
+        s = s + i;
+    }
+    if (tid() == 0) {
+        print(s);
+    }
+}
